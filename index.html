@@ -5,71 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stanford Health Hacks</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20260620-faq">
-  <script>
-    // Pre-launch passcode gate. Soft, client-side only: the page HTML is still
-    // present in source, so this keeps casual visitors out, not determined ones.
-    // To change the passcode, replace HASH below with the SHA-256 of your code:
-    //   printf '%s' 'YOUR-NEW-PASSCODE' | shasum -a 256
-    (function(){
-      var KEY="shh-unlocked";
-      var HASH="4652294fd300bdf139e6df6bcb738bc7bfa37cd74a53271d04f0a347b2410559"; // default: healthhacks2026
-      try{ if(localStorage.getItem(KEY)===HASH) document.documentElement.classList.add("unlocked"); }catch(e){}
-      // Pure-JS SHA-256 (ASCII) fallback for environments without crypto.subtle.
-      function sha256js(ascii){
-        function rr(v,a){return (v>>>a)|(v<<(32-a))}
-        var mp=Math.pow,mw=mp(2,32),res="",words=[],bl=ascii.length*8,hash=[],k=[],pc=0,comp={},i,j;
-        for(var cand=2;pc<64;cand++){if(!comp[cand]){for(i=0;i<313;i+=cand)comp[i]=cand;hash[pc]=(mp(cand,.5)*mw)|0;k[pc++]=(mp(cand,1/3)*mw)|0}}
-        ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";
-        for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return null;words[i>>2]|=j<<((3-i)%4)*8}
-        words[words.length]=(bl/mw)|0;words[words.length]=bl;
-        for(j=0;j<words.length;){var w=words.slice(j,j+=16),oh=hash;hash=hash.slice(0,8);
-          for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
-            var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
-            var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
-            hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}
-          for(i=0;i<8;i++)hash[i]=(hash[i]+oh[i])|0}
-        for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:"")+b.toString(16)}
-        return res;
-      }
-      function digest(str){
-        if(window.crypto&&crypto.subtle&&window.TextEncoder){
-          return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(function(buf){
-            return Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
-          });
-        }
-        return Promise.resolve(sha256js(str));
-      }
-      document.addEventListener("DOMContentLoaded",function(){
-        if(document.documentElement.classList.contains("unlocked"))return;
-        var form=document.getElementById("gate-form"),input=document.getElementById("gate-input"),err=document.getElementById("gate-error");
-        if(!form)return;
-        input.focus();
-        function fail(msg){err.textContent=msg||"Incorrect passcode. Try again.";err.hidden=false;form.classList.add("shake");setTimeout(function(){form.classList.remove("shake")},420);input.select()}
-        form.addEventListener("submit",function(ev){
-          ev.preventDefault();err.hidden=true;
-          digest(input.value||"").then(function(hex){
-            if(hex===HASH){try{localStorage.setItem(KEY,HASH)}catch(e){}document.documentElement.classList.add("unlocked")}
-            else fail();
-          }).catch(function(){fail()});
-        });
-      });
-    })();
-  </script>
+  <link rel="stylesheet" href="css/styles.css?v=20260914-public">
 </head>
 <body>
-  <div id="gate" role="dialog" aria-modal="true" aria-label="Passcode required">
-    <form id="gate-form" class="gate-card">
-      <div class="gate-eyebrow"><i></i> Private preview</div>
-      <div class="gate-title">Stanford Health Hacks</div>
-      <p class="gate-sub">This site isn't public yet. Enter the passcode to take a look.</p>
-      <div class="gate-row">
-        <input id="gate-input" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Passcode" aria-label="Passcode" required>
-        <button type="submit" class="gate-btn">Enter &#8599;</button>
-      </div>
-      <p id="gate-error" class="gate-error" hidden>Incorrect passcode. Try again.</p>
-    </form>
-  </div>
   <nav class="site-nav">
     <div class="nav-powered-row">
       <div class="nav-powered" aria-label="Powered by Catalyst">
