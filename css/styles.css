@@ -361,23 +361,3 @@ section.content>*{position:relative;z-index:2}
   .medical-morph{width:230px!important;height:230px!important;right:-70px!important;left:auto!important;top:28%!important;opacity:.46!important}
 }
 @media(max-width:560px){.nav-powered-label{display:none}.nav-powered-row{height:48px}.nav-catalyst-logo{height:24px;max-width:190px}h1 .health{margin-left:4vw}h1 .hacks{margin-left:8vw}.event-strip{grid-template-columns:1fr;gap:10px}.event-place{padding-left:0;border-left:0;font-size:10px}.track-carousel{grid-template-columns:40px minmax(0,1fr) 40px;gap:5px}.track-window{height:420px}.track-arrow{width:40px;height:40px;font-size:16px;box-shadow:3px 3px 0 var(--red)}.track{width:70vw;min-height:360px;padding:21px}.track.is-prev{transform:translate(calc(-50% - 140px),-50%) scale(.55) rotate(-2deg)}.track.is-next{transform:translate(calc(-50% + 140px),-50%) scale(.55) rotate(2deg)}.track.is-far-prev,.track.is-far-next{opacity:0}.track h3{font-size:30px;margin-top:68px}.track p{font-size:14px}.track-dots{margin-top:0}.metrics{grid-template-columns:1fr 1fr;grid-auto-rows:110px;width:100%;gap:9px}.metric{height:110px;padding:16px}.metric b{font-size:43px}.metric span{font-size:11px}.event-date{font-size:27px}.button{padding:11px 14px}.manifesto{height:58px;font-size:12px}.manifesto span{height:56px;padding:0 8px;white-space:normal;text-align:center;line-height:1.05}}
-
-/* Pre-launch passcode gate (soft client-side gate) */
-html:not(.unlocked){overflow:hidden}
-html.unlocked #gate{display:none}
-#gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;padding:24px;font-family:"Roboto",Arial,sans-serif;background:
-  radial-gradient(circle at 70% 22%,#FFFFFF66 0 11%,transparent 38%),
-  linear-gradient(160deg,var(--cream) 0 58%,#DAD7CB 100%)}
-.gate-card{width:min(440px,100%);padding:34px 30px 30px;border:3px solid var(--ink);border-radius:var(--radius-lg);background:var(--cream);box-shadow:10px 10px 0 var(--lime)}
-.gate-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--ink);border-radius:var(--radius-sm);font-family:"Roboto Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.gate-eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:blink 1.4s ease-in-out infinite}
-.gate-title{margin:18px 0 6px;font-family:"Roboto Condensed",Arial,sans-serif;font-size:34px;font-weight:900;line-height:.92;letter-spacing:-.04em;text-transform:uppercase;color:var(--red)}
-.gate-sub{margin:0 0 20px;font-size:15px;font-weight:600;line-height:1.45;color:#2E2D29CC}
-.gate-row{display:flex;gap:10px}
-#gate-input{flex:1;min-width:0;padding:13px 14px;border:2px solid var(--ink);border-radius:var(--radius-sm);background:#FFFFFF;color:var(--ink);font:700 16px "Roboto Mono",monospace;letter-spacing:.04em}
-#gate-input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--lime)}
-.gate-btn{padding:13px 18px;border:2px solid var(--ink);border-radius:var(--radius-sm);background:var(--lime);color:var(--ink);font:900 13px "Roboto Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
-.gate-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-.gate-error{margin:14px 0 0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
-.gate-card.shake{animation:gate-shake .4s}
-@keyframes gate-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
