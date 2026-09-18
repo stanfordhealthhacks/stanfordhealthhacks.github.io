@@ -1,6 +1,4 @@
 (function(){
-  var eventDate=new Date("2026-11-06T17:00:00-08:00").getTime(),d=document.getElementById("days"),h=document.getElementById("hours"),m=document.getElementById("minutes"),s=document.getElementById("seconds");
-  function update(){var r=Math.max(0,eventDate-Date.now());d.textContent=String(Math.floor(r/86400000)).padStart(3,"0");h.textContent=String(Math.floor(r/3600000%24)).padStart(2,"0");m.textContent=String(Math.floor(r/60000%60)).padStart(2,"0");s.textContent=String(Math.floor(r/1000%60)).padStart(2,"0")}update();setInterval(update,1000);
   var menuToggle=document.querySelector(".menu-toggle");
   if(menuToggle)menuToggle.addEventListener("click",function(){document.querySelector(".menu").classList.toggle("open")});
   document.addEventListener("click",function(event){
